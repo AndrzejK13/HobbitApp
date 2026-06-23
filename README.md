@@ -1,24 +1,227 @@
-# HobbitApp
-Hobbit is a Windows-based command-line tool designed to simplify cryptographic and identity-related operations for developers.
+# Hobbit
 
-This project uses [Gradle](https://gradle.org/).
-To build and run the application, use the *Gradle* tool window by clicking the Gradle icon in the right-hand toolbar,
-or run it directly from the terminal:
+A lightweight command-line cryptography toolkit written in Kotlin.
 
-* Run `./gradlew run` to build and run the application.
-* Run `./gradlew build` to only build the application.
-* Run `./gradlew check` to run all checks, including tests.
-* Run `./gradlew clean` to clean all build outputs.
+```
+ _   _       _     _     _ _
+| | | | ___ | |__ | |__ (_) |_
+| |_| |/ _ \| '_ \| '_ \| | __|
+|  _  | (_) | |_) | |_) | | |_
+|_| |_|\___/|_.__/|_.__/|_|\__|
 
-Note the usage of the Gradle Wrapper (`./gradlew`).
-This is the suggested way to use Gradle in production projects.
+Hobbit :: Cryptography Console Toolkit
+Version 0.1.0
+```
 
-[Learn more about the Gradle Wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html).
+## Overview
 
-[Learn more about Gradle tasks](https://docs.gradle.org/current/userguide/command_line_interface.html#common_tasks).
+Hobbit is a Windows-based command-line application designed to simplify cryptographic and identity-related operations for developers.
 
-This project follows the suggested multi-module setup and consists of the `app` and `utils` subprojects.
-The shared build logic was extracted to a convention plugin located in `buildSrc`.
+The tool provides a unified interface for working with Java Security APIs, generating cryptographic keys, inspecting security providers, performing encryption/decryption operations, and generating OpenID Connect (OIDC) configuration data.
 
-This project uses a version catalog (see `gradle/libs.versions.toml`) to declare and version dependencies
-and both a build cache and a configuration cache (see `gradle.properties`).
+The primary goal is to reduce the complexity of using Java cryptography while providing secure defaults and a simple developer experience.
+
+---
+
+## Features
+
+### Available in Version 0.1
+
+* List available Java security providers
+* List supported cryptographic algorithms
+* Generate public/private key pairs
+* Encrypt data using public keys
+* Decrypt data using private keys
+* Generate OpenID / Digital Asset Links configuration
+* Built-in help system
+* Consistent command-line interface
+
+### Planned for Version 0.2
+
+* Keystore creation and management
+* Certificate generation and management
+* Additional cryptographic utilities
+* Cross-platform support
+
+---
+
+## Technology Stack
+
+| Component   | Version                     |
+|-------------|-----------------------------|
+| Language    | Kotlin 2.0.21               |
+| Runtime     | Java                        |
+| Concurrency | Kotlin Coroutines           |
+| Crypto APIs | java.security, javax.crypto |
+| Build Tool  | Gradle                      |
+
+---
+
+## Installation
+
+### Requirements
+
+* Java Runtime Environment (JRE)
+* Windows operating system
+
+### Build
+
+```bash
+git clone <repository-url>
+cd hobbit
+gradlew build
+```
+
+---
+
+## Usage
+
+All commands start with:
+
+```bash
+ht <command> [options]
+```
+
+### Help
+
+```bash
+ht help
+```
+
+### List Security Providers
+
+```bash
+ht providers
+```
+
+### List Supported Algorithms
+
+Show all services:
+
+```bash
+ht algorithms
+```
+
+Show algorithms for a specific service:
+
+```bash
+ht algorithms MessageDigest
+```
+
+Example services:
+
+* Cipher
+* Signature
+* MessageDigest
+* Mac
+* KeyFactory
+* KeyPairGenerator
+* KeyGenerator
+* KeyStore
+* SecureRandom
+* CertificateFactory
+
+---
+
+## Key Generation
+
+Generate an RSA key pair:
+
+```bash
+ht keygen -algo RSA
+```
+
+Generate a key pair using a specific provider:
+
+```bash
+ht keygen -algo RSA -provider BC
+```
+
+---
+
+## Encryption
+
+Encrypt text using a public key:
+
+```bash
+ht encrypt -algo RSA -key MIIBIjANBg... "Hello World"
+```
+
+---
+
+## Decryption
+
+Decrypt ciphertext using a private key:
+
+```bash
+ht decrypt -algo RSA -key MIIEvQIBAD... "EncryptedText"
+```
+
+---
+
+## OpenID Configuration Generation
+
+Generate OpenID / Digital Asset Links configuration:
+
+```bash
+ht openid \
+    -pkg com.example.app \
+    -ssh AB:CD:EF:12:34:56 \
+    -domain example.com
+```
+
+Parameters:
+
+| Option  | Description                      |
+|---------|----------------------------------|
+| -pkg    | Android application package name |
+| -ssh    | SHA1 certificate fingerprint     |
+| -domain | Associated website domain        |
+
+---
+
+## Command Reference
+
+| Command    | Description                       |
+|------------|-----------------------------------|
+| help       | Show help information             |
+| providers  | List available security providers |
+| algorithms | List supported algorithms         |
+| keygen     | Generate key pairs                |
+| encrypt    | Encrypt text                      |
+| decrypt    | Decrypt text                      |
+| openid     | Generate OpenID configuration     |
+| exit       | Exit the application              |
+
+---
+
+## Architecture
+
+The project follows a simple modular architecture with dependency management provided by a lightweight custom DI approach.
+
+---
+
+## Project Goals
+
+* Provide a lightweight cryptography toolkit for developers
+* Simplify interaction with Java Security APIs
+* Enable rapid OIDC configuration generation
+* Encourage secure cryptographic practices
+* Provide a clean and consistent CLI experience
+
+---
+
+## Development
+
+Git strategy:
+
+* `stable` — production-ready code
+* `work` — active development
+
+---
+
+## License
+
+This project is provided for educational and development purposes.
+
+Use at your own risk and always review cryptographic implementations before using them in production environments.
